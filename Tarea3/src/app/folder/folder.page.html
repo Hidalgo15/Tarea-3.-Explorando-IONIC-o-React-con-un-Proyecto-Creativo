@@ -1,0 +1,100 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Tarea 3 - Ionic</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding ion-text-center">
+  
+  <div *ngIf="folder === 'inicio'">
+    <ion-avatar style="width: 150px; height: 150px; margin: 20px auto; border: 3px solid var(--ion-color-primary);">
+      <img src="/assets/foto_perfil.jpg" alt="Mi Foto" />
+    </ion-avatar>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Emmanuel Perez Ramirez</ion-card-title>
+        <ion-card-subtitle>Matricula 2023-1003</ion-card-subtitle>
+        <ion-card-subtitle>Desarrollador de Aplicaciones Móviles</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list lines="none">
+          <ion-item>
+            <ion-icon name="mail-outline" slot="start"></ion-icon>
+            <ion-label>emmanuelperezramirez15@gmail.com</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <div *ngIf="folder === 'sumadora'">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Sumadora</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item>
+          <ion-input type="number" label="Número 1" labelPlacement="floating" [(ngModel)]="num1"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-input type="number" label="Número 2" labelPlacement="floating" [(ngModel)]="num2"></ion-input>
+        </ion-item>
+        <ion-button expand="block" class="ion-margin-top" (click)="sumar()">Sumar</ion-button>
+        <h1 *ngIf="resultado !== null">Resultado: {{ resultado }}</h1>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <div *ngIf="folder === 'traductor'">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Traductor de Números</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item>
+          <ion-input type="number" label="Escribe un número (0-1000)" labelPlacement="floating" [(ngModel)]="numeroTraductor"></ion-input>
+        </ion-item>
+        <ion-button expand="block" class="ion-margin-top" (click)="traducirNumero()">Traducir</ion-button>
+        <h3 class="ion-margin-top" style="color: var(--ion-color-primary);">{{ resultadoLetras }}</h3>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <div *ngIf="folder === 'tabla'">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Tabla de Multiplicar</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item>
+          <ion-input type="number" label="¿Qué tabla quieres ver?" labelPlacement="floating" [(ngModel)]="numeroTabla" (ionInput)="generarTabla()"></ion-input>
+        </ion-item>
+        <ion-list lines="full" class="ion-margin-top">
+          <ion-item *ngFor="let linea of tablaResultados">
+            <ion-label>{{ linea }}</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <div *ngIf="folder === 'video'">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Mi Experiencia</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>Presiona el botón para ver el video explicativo de mi experiencia con esta tarea.</p>
+        <ion-button expand="block" color="danger" class="ion-margin-top" (click)="verVideo()">
+          <ion-icon name="logo-youtube" slot="start"></ion-icon>
+          Reproducir Video
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+</ion-content>
